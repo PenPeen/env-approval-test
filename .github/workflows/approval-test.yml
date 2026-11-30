@@ -1,0 +1,27 @@
+name: approval-test
+on:
+  workflow_dispatch:
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    environment: approval-test
+    steps:
+      - run: echo first
+  second:
+    needs: first
+    runs-on: ubuntu-latest
+    environment: approval-test
+    strategy:
+      matrix:
+        context: [a, b]
+    steps:
+      - run: echo second ${{ matrix.context }}
+  third:
+    needs: second
+    runs-on: ubuntu-latest
+    environment: approval-test
+    strategy:
+      matrix:
+        context: [a, b]
+    steps:
+      - run: echo third ${{ matrix.context }}
